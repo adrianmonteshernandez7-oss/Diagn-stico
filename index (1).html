@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El negocio que eres — Diagnóstico NeuroHunter</title>
+<meta name="description" content="Diagnóstico de arquitectura de liderazgo basado en el BFI-10. Descubre qué identidad está frenando tu empresa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#f5f0e8;color:#1a1410;min-height:100vh;}
+.wrap{max-width:680px;margin:0 auto;}
+
+.hero{background:#1a1410;padding:3rem 2rem 2rem;text-align:center;}
+.brand{font-size:10px;letter-spacing:.35em;color:#c4a064;text-transform:uppercase;margin-bottom:1.25rem;font-weight:500;}
+.title{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,3rem);font-weight:900;line-height:1.1;color:#f5f0e8;margin-bottom:.75rem;}
+.title em{color:#c4a064;font-style:italic;}
+.subtitle{font-size:.92rem;color:#999;max-width:520px;margin:0 auto 1.5rem;line-height:1.7;font-weight:300;}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(196,160,100,.12);border:1px solid rgba(196,160,100,.35);border-radius:999px;padding:5px 14px;font-size:11px;color:#c4a064;letter-spacing:.06em;}
+.dot{width:5px;height:5px;background:#c4a064;border-radius:50%;display:inline-block;}
+
+.science{background:#fff;border-left:3px solid #c4a064;margin:1.5rem 1.5rem 0;padding:1rem 1.25rem;border-radius:0 6px 6px 0;}
+.science-title{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#c4a064;margin-bottom:.5rem;font-weight:500;}
+.science p{font-size:.82rem;color:#555;line-height:1.65;}
+.science strong{color:#1a1410;font-weight:500;}
+
+.table-section{padding:1.5rem 1.5rem 0;}
+.table-label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#c4a064;margin-bottom:.5rem;font-weight:500;}
+.table-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#1a1410;line-height:1.3;margin-bottom:.4rem;}
+.table-desc{font-size:.82rem;color:#666;line-height:1.6;margin-bottom:1rem;}
+.nh-table{width:100%;border-collapse:collapse;font-size:.78rem;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #e0d8cc;}
+.nh-table thead tr{background:#1a1410;}
+.nh-table thead th{padding:10px 8px;color:#c4a064;font-weight:500;text-align:left;font-size:10px;letter-spacing:.12em;text-transform:uppercase;}
+.nh-table thead th:first-child{width:28px;text-align:center;}
+.nh-table tbody tr{border-bottom:1px solid #f0ebe0;}
+.nh-table tbody tr:last-child{border-bottom:none;}
+.nh-table tbody tr:nth-child(even){background:#faf7f2;}
+.nh-table td{padding:9px 8px;color:#2a2218;vertical-align:top;line-height:1.4;}
+.nh-table td:first-child{text-align:center;font-weight:700;color:#c4a064;font-size:12px;}
+.trap{font-weight:500;color:#1a1410;}
+.evid{color:#888;font-size:.72rem;}
+
+.sep{height:1px;background:#e0d8cc;margin:1.5rem 1.5rem;}
+
+.instructions{background:#fff;border:1px solid #e0d8cc;margin:0 1.5rem 1rem;padding:1rem 1.25rem;border-radius:8px;}
+.instr-title{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#c4a064;margin-bottom:.5rem;font-weight:500;}
+.instructions p{font-size:.83rem;color:#555;line-height:1.65;}
+
+.prog-wrap{padding:0 1.5rem;}
+.prog-bar{height:3px;background:#e0d8cc;border-radius:2px;}
+.prog-fill{height:100%;background:#c4a064;border-radius:2px;transition:width .4s ease;width:0%;}
+.prog-label{font-size:11px;color:#aaa;text-align:right;padding:4px 0 0;letter-spacing:.05em;}
+
+.questions{padding:1rem 1.5rem;}
+.nh-q{background:#fff;border:1px solid #e0d8cc;border-radius:8px;padding:1.25rem;margin-bottom:.75rem;transition:border-color .2s;}
+.nh-q.answered{border-color:#c4a064;}
+.q-num{font-size:10px;letter-spacing:.22em;color:#c4a064;text-transform:uppercase;margin-bottom:.5rem;font-weight:500;}
+.q-text{font-size:.93rem;color:#1a1410;line-height:1.55;margin-bottom:1rem;}
+.scale{display:flex;gap:6px;}
+.opt{flex:1;padding:10px 4px;text-align:center;border:1.5px solid #d8d0c4;border-radius:6px;cursor:pointer;background:#f5f0e8;color:#333;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;transition:all .15s;line-height:1;}
+.opt:hover{border-color:#c4a064;color:#c4a064;background:#fdf9f3;}
+.opt.selected{background:#1a1410;border-color:#1a1410;color:#c4a064;}
+.scale-labels{display:flex;justify-content:space-between;margin-top:5px;font-size:9px;color:#aaa;letter-spacing:.03em;}
+
+.cta{padding:0 1.5rem 1.5rem;text-align:center;}
+.btn{width:100%;max-width:400px;background:#1a1410;color:#c4a064;border:none;border-radius:6px;padding:16px;font-size:.95rem;font-weight:500;cursor:pointer;letter-spacing:.04em;font-family:'DM Sans',sans-serif;transition:opacity .2s;}
+.btn:hover{opacity:.88;}
+.btn:disabled{opacity:.3;cursor:not-allowed;}
+.btn-count{margin-top:.75rem;font-size:11px;color:#aaa;}
+
+.lead{display:none;background:#fff;border:1px solid #e0d8cc;border-radius:8px;margin:0 1.5rem 1.5rem;padding:1.5rem;}
+.lead-h{font-family:'Playfair Display',serif;font-size:1.3rem;color:#1a1410;margin-bottom:.4rem;}
+.lead-sub{font-size:.83rem;color:#777;margin-bottom:1.25rem;line-height:1.6;}
+.inp{width:100%;background:#f5f0e8;border:1.5px solid #d8d0c4;border-radius:6px;padding:11px 14px;color:#1a1410;font-family:'DM Sans',sans-serif;font-size:.9rem;margin-bottom:10px;transition:border-color .2s;}
+.inp:focus{outline:none;border-color:#c4a064;}
+.inp::placeholder{color:#bbb;}
+
+.result{display:none;padding:0 1.5rem 2rem;}
+.res-head{text-align:center;padding:1.5rem 0 1rem;}
+.res-label{font-size:10px;letter-spacing:.3em;color:#c4a064;text-transform:uppercase;margin-bottom:.6rem;}
+.res-name{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#1a1410;line-height:1.15;}
+.res-card{background:#fff;border:1px solid #e0d8cc;border-radius:8px;padding:1.25rem;margin-bottom:.75rem;}
+.res-card h3{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#c4a064;margin-bottom:.6rem;font-weight:500;}
+.res-card p{font-size:.88rem;color:#333;line-height:1.7;}
+.res-stat{background:#fdf9f3;border:1px solid rgba(196,160,100,.3);border-radius:6px;padding:.9rem;margin-bottom:1.25rem;font-size:.8rem;color:#888;font-style:italic;line-height:1.6;}
+.wa-btn{display:block;width:100%;background:#25d366;color:#fff;border:none;border-radius:6px;padding:16px;font-size:.95rem;font-weight:500;cursor:pointer;text-align:center;font-family:'DM Sans',sans-serif;letter-spacing:.03em;text-decoration:none;}
+.wa-btn:hover{opacity:.9;}
+.wa-sub{font-size:10px;color:#aaa;text-align:center;margin-top:.5rem;letter-spacing:.04em;}
+
+footer{padding:1.5rem;text-align:center;font-size:10px;color:#bbb;letter-spacing:.08em;border-top:1px solid #e0d8cc;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <div class="brand">NeuroHunter · Diagnóstico Ejecutivo</div>
+  <h1 class="title">El negocio que <em>eres</em></h1>
+  <p class="subtitle">Tu negocio es un bucle: lo que piensas, lo produces a gran escala. El problema no solo es el mercado — es la falta de claridad, orden y estrategia de quien lo dirige.</p>
+  <div class="pill"><span class="dot"></span> BFI-10 · 10 preguntas · 3 minutos</div>
+</div>
+
+<div class="science">
+  <div class="science-title">Sustento científico del instrumento</div>
+  <p>Este diagnóstico aplica el <strong>Big Five Inventory-10 (BFI-10)</strong>, desarrollado por <strong>Rammstedt y John (2007)</strong> y validado en más de 40 países. Mide los cinco grandes rasgos de personalidad en su expresión operativa como líder empresarial. Es el mismo instrumento que utilizan consultoras de Fortune 500 y programas de liderazgo ejecutivo de nivel global.</p>
+</div>
+
+<div class="table-section">
+  <div class="table-label">Marco de referencia</div>
+  <div class="table-title">Patrones invisibles que frenan tu negocio desde adentro</div>
+  <div class="table-desc">McKinsey documentó que quien dirige explica hasta el 30% de la rentabilidad. El mercado explica menos.</div>
+  <table class="nh-table">
+    <thead><tr><th>#</th><th>Trampa</th><th>Manifestación</th><th>Impacto</th><th>Evidencia</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="trap">Funcional</td><td>Microgestión constante</td><td>Cuellos de botella</td><td class="evid">55% producción (Forbes)</td></tr>
+      <tr><td>2</td><td class="trap">Patrimonial</td><td>Aversión al riesgo</td><td>Frena la innovación</td><td class="evid">59% var. ROI (Chicago)</td></tr>
+      <tr><td>3</td><td class="trap">Fachada</td><td>Validación externa</td><td>Riesgo reputacional</td><td class="evid">71% soledad (Gallup)</td></tr>
+      <tr><td>4</td><td class="trap">Mártir</td><td>Cultura burnout</td><td>Alta rotación</td><td class="evid">75% alta dirección (Deloitte)</td></tr>
+      <tr><td>5</td><td class="trap">Estancada</td><td>Resiste el cambio</td><td>Obsolescencia</td><td class="evid">50% riesgo fracaso</td></tr>
+      <tr><td>6</td><td class="trap">Postergada</td><td>Procrastinación</td><td>Pérdida de oportunidades</td><td class="evid">40% oportunidades</td></tr>
+      <tr><td>7</td><td class="trap">De Rol</td><td>Inflexibilidad</td><td>Crisis de sucesión</td><td class="evid">40% falla sucesión</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sep"></div>
+
+<div class="instructions">
+  <div class="instr-title">Instrucciones para el diagnóstico</div>
+  <p>No evalúa capacidades técnicas. Evalúa tu <strong style="color:#1a1410;font-weight:500;">arquitectura de identidad</strong> como líder. Responde con honestidad visceral — la primera respuesta que venga a tu mente. Los resultados revelarán si tu estructura mental actúa como un acelerador con IA o como un cuello de botella que frena tu organización.</p>
+</div>
+
+<div class="prog-wrap">
+  <div class="prog-bar"><div class="prog-fill" id="pFill"></div></div>
+  <div class="prog-label" id="pLabel">0 de 10 respondidas</div>
+</div>
+
+<div class="questions" id="qSection"></div>
+
+<div class="cta" id="ctaSection">
+  <button class="btn" id="submitBtn" disabled onclick="showLead()">Ver mi diagnóstico →</button>
+  <p class="btn-count" id="btnCount">Responde todas las preguntas para continuar</p>
+</div>
+
+<div class="lead" id="leadSection">
+  <div class="lead-h">Un paso antes de tu resultado</div>
+  <p class="lead-sub">Tu diagnóstico está listo. Ingresa tus datos para desbloquear el análisis completo de tu identidad como líder.</p>
+  <input class="inp" id="uName" type="text" placeholder="Tu nombre completo" />
+  <input class="inp" id="uCompany" type="text" placeholder="Tu empresa o proyecto" />
+  <button class="btn" onclick="showResult()">Revelar mi resultado →</button>
+</div>
+
+<div class="result" id="resultSection">
+  <div class="res-head">
+    <div class="res-label">Tu identidad dominante detectada</div>
+    <div class="res-name" id="rName"></div>
+  </div>
+  <div class="res-card"><h3>La trampa</h3><p id="rTrap"></p></div>
+  <div class="res-card"><h3>Impacto en tu organización</h3><p id="rImpact"></p></div>
+  <div class="res-card"><h3>Con IA, esto se amplifica</h3><p id="rAI"></p></div>
+  <div class="res-stat" id="rStat"></div>
+  <a class="wa-btn" id="waBtn" target="_blank">Hablar con Adrián Montes — agendar mi llamada</a>
+  <p class="wa-sub">WhatsApp Business · Respuesta en menos de 24 h</p>
+</div>
+
+<footer>NEUROHUNTER · BFI-10 · Adrián Montes © 2025</footer>
+</div>
+
+<script>
+const Qs=[
+  {t:"Se considera una persona reservada y callada.",r:true},
+  {t:"Es generalmente confiado y asume lo mejor de las intenciones de los demás.",r:false},
+  {t:"Tiende a ser flojo o prefiere evitar tareas que requieren un esfuerzo mental profundo.",r:true},
+  {t:"Es una persona relajada que maneja bien las situaciones de alta presión y estrés.",r:true},
+  {t:"Tiene pocos intereses en temas artísticos, estéticos o de diseño.",r:true},
+  {t:"Es alguien extrovertido y con gran facilidad para socializar.",r:false},
+  {t:"Tiende a encontrar defectos y errores en los demás con facilidad.",r:true},
+  {t:"Realiza un trabajo minucioso y se asegura de que cada detalle sea perfecto.",r:false},
+  {t:"Se siente nervioso, angustiado o inquieto con frecuencia.",r:false},
+  {t:"Posee una imaginación activa y genera ideas disruptivas constantemente.",r:false}
+];
+const IDS=[
+  {name:"Identidad Funcional",trap:"Tu trampa dominante es la microgestión constante. Produces resultados a corto plazo pero creas cuellos de botella sistémicos. Tu empresa no puede operar sin ti — eso no es liderazgo, es dependencia institucionalizada.",impact:"El 55% de la pérdida de productividad en empresas medianas se origina en líderes con perfil de control excesivo. Tu equipo tiene capacidad — pero nunca desarrolla autonomía real.",ai:"La IA amplificará tu microgestión: delegarás tareas, pero seguirás controlando cada output. El cuello de botella no desaparece — se digitaliza y se acelera.",stat:"Forbes (2023): el 55% de la pérdida de productividad en empresas medianas se origina en líderes con perfil de control excesivo."},
+  {name:"Identidad Patrimonial",trap:"Proteges lo construido a costa de lo que podría construirse. Tu empresa sobrevive, pero rara vez escala. La cautela excesiva es el lujo más caro del mercado actual.",impact:"Tu aversión al riesgo genera innovación contenida. Las oportunidades se evalúan hasta que alguien más las ejecuta. Así se frena el ROI de forma silenciosa.",ai:"Con IA adoptarás herramientas solo cuando el mercado te fuerce. Para entonces, tu competencia ya habrá automatizado lo que tú aún estás evaluando.",stat:"Universidad de Chicago (2022): la aversión al riesgo en CEOs explica hasta el 59% de la varianza en ROI entre empresas comparables del mismo sector."},
+  {name:"Identidad Fachada",trap:"Tus decisiones están contaminadas por lo que otros pensarán. Construyes imagen en lugar de impacto. La empresa crece hacia afuera, pero se vacía por dentro.",impact:"El 71% de los líderes de alto perfil experimenta soledad ejecutiva cuando lideran desde la imagen y no desde la autenticidad.",ai:"La IA puede ayudarte a crear contenido brillante — pero si la estrategia está guiada por validación externa, escalarás una narrativa frágil, no un modelo robusto.",stat:"Gallup (2023): el 71% de los líderes de alto perfil experimenta soledad ejecutiva derivada de liderar desde la imagen y no desde la autenticidad."},
+  {name:"Identidad Mártir",trap:"Lideras desde el agotamiento y lo normalizas. Tu equipo lo imita. La rotación es tu mayor gasto invisible y la innovación, tu mayor déficit.",impact:"El 75% de los directivos con burnout trabajan en organizaciones donde el sacrificio es un valor cultural no declarado. La rotación dispara costos invisibles cada trimestre.",ai:"La IA no solucionará el burnout — lo acelerará. Más velocidad en los procesos sin claridad mental produce más caos, no más resultados.",stat:"Deloitte (2023): el 75% de los directivos de alta dirección que reportan burnout trabajan en organizaciones donde el sacrificio es un valor cultural no declarado."},
+  {name:"Identidad Estancada",trap:"Tu empresa opera desde marcos que funcionaron antes, pero que hoy frenan. El mundo cambió — tu modelo mental todavía no.",impact:"La resistencia al cambio en la era de la automatización no es prudencia — es obsolescencia programada. El 50% de empresas con líderes resistentes fracasan en su transición digital.",ai:"La IA será vista como amenaza, no como palanca. La resistencia al cambio en la era de la automatización no es prudencia — es obsolescencia programada.",stat:"McKinsey (2024): las empresas con líderes resistentes al cambio tienen un 50% más de probabilidad de fracasar en la transición hacia modelos de negocio digitales."},
+  {name:"Identidad Postergada",trap:"Tienes visión pero no ejecución. Las ideas no implementadas son solo entretenimiento mental. Cada semana de inacción le entrega ventaja a tu competencia.",impact:"El 40% de las oportunidades estratégicas perdidas por empresas en crecimiento están vinculadas a ciclos de decisión lentos en el liderazgo.",ai:"La IA te dará más información, más opciones, más datos — y paradójicamente, más razones para no decidir. Sin un sistema de acción claro, la herramienta refuerza la parálisis.",stat:"Harvard Business Review (2023): el 40% de las oportunidades estratégicas perdidas están directamente vinculadas a ciclos de decisión lentos en el liderazgo."},
+  {name:"Identidad de Rol",trap:"Funcionas bien cuando el guion es predecible. Pero el mercado no respeta los guiones. Tu empresa es vulnerable en los momentos que más requieren adaptación.",impact:"El 40% de los fracasos en procesos de sucesión ocurren cuando el líder saliente tiene perfil rígidamente funcional y no transfiere conocimiento tácito.",ai:"La IA opera en entornos de alta ambigüedad — exactamente donde tu perfil se tensiona. Sin adaptabilidad, usarás la tecnología para hacer lo mismo, más rápido.",stat:"Estudios de sucesión empresarial: el 40% de los fracasos en transición de liderazgo ocurren cuando el perfil del líder es rígidamente funcional."}
+];
+const ans={};
+function buildQs(){
+  const c=document.getElementById('qSection');
+  Qs.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='nh-q';d.id='qb'+i;
+    d.innerHTML=`<div class="q-num">Pregunta ${i+1} de 10</div><p class="q-text">${q.t}</p><div class="scale" id="sc${i}">${[1,2,3,4,5].map(v=>`<button class="opt" onclick="pick(${i},${v})">${v}</button>`).join('')}</div><div class="scale-labels"><span>Totalmente en desacuerdo</span><span>Totalmente de acuerdo</span></div>`;
+    c.appendChild(d);
+  });
+}
+function pick(qi,val){
+  ans[qi]=val;
+  document.getElementById('sc'+qi).querySelectorAll('.opt').forEach((b,i)=>b.classList.toggle('selected',i+1===val));
+  document.getElementById('qb'+qi).classList.add('answered');
+  const n=Object.keys(ans).length;
+  document.getElementById('pFill').style.width=(n/10*100)+'%';
+  document.getElementById('pLabel').textContent=n+' de 10 respondidas';
+  const btn=document.getElementById('submitBtn'),lbl=document.getElementById('btnCount');
+  if(n===10){btn.disabled=false;lbl.textContent='Diagnóstico completo — descubre tu identidad';lbl.style.color='#c4a064';}
+  else{btn.disabled=true;lbl.textContent=(10-n)+' preguntas restantes';lbl.style.color='#aaa';}
+}
+function showLead(){
+  document.getElementById('qSection').style.display='none';
+  document.getElementById('ctaSection').style.display='none';
+  document.getElementById('leadSection').style.display='block';
+}
+function sc(vals,revs){return vals.reduce((s,v,i)=>s+(revs[i]?6-v:v),0)/vals.length;}
+function showResult(){
+  const name=document.getElementById('uName').value.trim()||'Líder';
+  const co=document.getElementById('uCompany').value.trim()||'su empresa';
+  const E=sc([ans[0],ans[5]],[true,false]);
+  const A=sc([ans[1],ans[6]],[false,true]);
+  const C=sc([ans[2],ans[7]],[true,false]);
+  const N=sc([ans[3],ans[8]],[true,false]);
+  const O=sc([ans[4],ans[9]],[true,false]);
+  let idx=0;
+  if(C<2.5&&N>3.5)idx=0;
+  else if(O<2.5&&A<2.5)idx=1;
+  else if(E>3.5&&N>3.5)idx=2;
+  else if(N>3.5&&C>3.5)idx=3;
+  else if(O<2.5&&C>3)idx=4;
+  else if(C<2.5&&E<2.5)idx=5;
+  else if(C>3.5&&O<3)idx=6;
+  else{const arr=[C,A,E,N,O];idx=arr.indexOf(Math.max(...arr));if(idx>=IDS.length)idx=0;}
+  const id=IDS[idx];
+  document.getElementById('rName').textContent=id.name;
+  document.getElementById('rTrap').textContent=id.trap;
+  document.getElementById('rImpact').textContent=id.impact;
+  document.getElementById('rAI').textContent=id.ai;
+  document.getElementById('rStat').textContent=id.stat;
+  const msg=encodeURIComponent(`Hola Adrián, completé el diagnóstico NeuroHunter.\n\n*Nombre:* ${name}\n*Empresa:* ${co}\n*Identidad detectada:* ${id.name}\n\nMe gustaría agendar una llamada contigo.`);
+  document.getElementById('waBtn').href=`https://wa.me/529513558426?text=${msg}`;
+  document.getElementById('leadSection').style.display='none';
+  document.getElementById('resultSection').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+buildQs();
+</script>
+</body>
+</html>
